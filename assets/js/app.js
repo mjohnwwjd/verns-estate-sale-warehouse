@@ -2401,7 +2401,9 @@ function renderSettings() {
   const estateLink = $("[data-estate-link]");
   const companyUrl = getEstateCompanyUrl(settings.companyUrl);
   const liveSaleUrl = getLiveEstateSaleUrl(settings.saleUrl);
-  const activeSaleUrl = getPrimaryEstateSaleUrl() || liveSaleUrl;
+  const configuredSale = liveSaleUrl && (state.estateSales || []).find((sale) => normalizeUrlForCompare(sale.url) === normalizeUrlForCompare(liveSaleUrl));
+  const configuredSaleIsClosed = configuredSale && !["upcoming", "live"].includes(completeEndedEstateSale(configuredSale).status);
+  const activeSaleUrl = getPrimaryEstateSaleUrl() || (configuredSaleIsClosed ? "" : liveSaleUrl);
   const publicEstateUrl = activeSaleUrl || companyUrl;
 
   $$("[data-estate-company-link]").forEach((link) => {
@@ -2921,7 +2923,7 @@ function getVisibleEstateSales() {
 function getPrimaryEstateSaleUrl() {
   const starterSaleUrl = window.VERNS_STARTER_DATA?.settings?.saleUrl || "";
   const starterSale = (state.estateSales || []).find((sale) => normalizeUrlForCompare(sale.url) === normalizeUrlForCompare(starterSaleUrl));
-  if (getLiveEstateSaleUrl(starterSaleUrl) && starterSale && ["upcoming", "live"].includes(starterSale.status)) {
+  if (getLiveEstateSaleUrl(starterSaleUrl) && starterSale && ["upcoming", "live"].includes(completeEndedEstateSale(starterSale).status)) {
     return starterSaleUrl;
   }
   return getVisibleEstateSales().find((sale) => ["upcoming", "live"].includes(sale.status))?.url || "";
