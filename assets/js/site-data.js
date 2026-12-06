@@ -3,7 +3,7 @@ const todayPhotoItems = Array.isArray(window.VERNS_TODAY_PHOTO_ITEMS) ? window.V
 window.VERNS_STARTER_DATA = {
   settings: {
     companyUrl: "https://www.estatesales.net/companies/MI/Muskegon/49441/16076",
-    saleUrl: "https://www.estatesales.net/MI/Muskegon/49445/5141499",
+    saleUrl: "",
     embedUrl: "",
     address: "1663 West Sherman Boulevard, Norton Shores, MI 49441",
     phone: "(616) 638-3873",
@@ -50,12 +50,12 @@ window.VERNS_STARTER_DATA = {
       "address": "Address available on EstateSales.NET after 9 AM Eastern on Dec 2",
       "dateSummary": "Dec 3-5, 2026",
       "hours": "Thu-Fri 8:30 AM-5 PM; Sat 8:30 AM-3 PM (Eastern)",
-      "status": "upcoming",
-      "note": "Furniture, home decor, and more. View the official listing and photos.",
+      "status": "completed",
+      "note": "This estate sale is complete. Open the official EstateSales.NET listing for archived photos and details.",
       "image": "assets/img/sale-north-muskegon-lyh-opening-card.png",
       "imagePosition": "center",
-      "buttonLabel": "View sale details & photos",
-      "lastReviewed": "2026-11-17"
+      "buttonLabel": "Open archived listing",
+      "lastReviewed": "2026-12-05"
     },
     {
       "id": "estate-sale-muskegon-sho-5141490",
